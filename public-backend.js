@@ -6,17 +6,17 @@ const cssUrl=u=>'url("'+u.replace(/["\\\n\r]/g,"")+'")';
 api.request("/rest/v1/vampa_media?select=id,group_name,kind,path,alt,sort_order&order=sort_order.asc,created_at.desc").then(rows=>{
  const grouped=g=>rows.filter(r=>r.group_name===g);
  const logo=grouped("main-logo")[0],bg=grouped("main-background")[0];
- if(logo)document.querySelector(".hero-emblem").src=api.mediaUrl(logo.path);
- if(bg)document.querySelector(".hero-bg").style.backgroundImage="linear-gradient(90deg,#09070c99,transparent 35%,transparent 65%,#09070caa),"+cssUrl(api.mediaUrl(bg.path));
+ const emblem=document.querySelector(".hero-emblem");if(logo&&emblem)emblem.src=api.mediaUrl(logo.path);
+ const heroBg=document.querySelector(".hero-bg");if(bg&&heroBg)heroBg.style.backgroundImage="linear-gradient(90deg,#09070c99,transparent 35%,transparent 65%,#09070caa),"+cssUrl(api.mediaUrl(bg.path));
  const modal=document.createElement("dialog");modal.className="modal";const close=document.createElement("button");close.textContent="Close ✕";close.className="outline";const img=document.createElement("img");modal.append(close,img);close.onclick=()=>modal.close();document.body.append(modal);
  for(const id of mediaGroups.slice(2)){
   const s=document.getElementById(id);if(!s)continue;
-  const items=grouped(id),background=items.find(r=>r.kind==="background");if(background)s.querySelector(".event-bg").style.backgroundImage=cssUrl(api.mediaUrl(background.path));
+  const items=grouped(id),background=items.find(r=>r.kind==="background");if(background){const layer=s.querySelector(".event-bg");if(layer){layer.classList.remove("has-poster");layer.style.backgroundImage=cssUrl(api.mediaUrl(background.path));layer.style.backgroundPosition="center";layer.style.backgroundSize="cover"}}
   const images=items.filter(r=>r.kind!=="background");if(!images.length)continue;
   const wrap=s.querySelector(".event-media"),grid=document.createElement("div");grid.className="photo-grid managed-gallery";grid.setAttribute("aria-label","Event photography");
   images.forEach(r=>{const b=document.createElement("button"),i=document.createElement("img");i.src=api.mediaUrl(r.path);i.alt=r.alt||"VAMPA event photograph";i.loading="lazy";b.append(i);b.onclick=()=>{img.src=i.src;img.alt=i.alt;modal.showModal()};grid.append(b)});
   // Uploaded media replaces the previous promotional placeholder gallery.
-  wrap.replaceChildren(grid);
+  if(wrap){wrap.classList.remove("poster-media");wrap.replaceChildren(grid);const caption=document.createElement("div");caption.className="small";caption.textContent="VAMPA / Event archive · "+images.length+" images";wrap.append(caption);const originalAction=s.querySelector(".event-main > div:first-child > [data-gallery]");if(originalAction)originalAction.onclick=()=>grid.querySelector("button")?.click();}
  }
 }).catch(()=>{});
 if(!api.analyticsEnabled)return;
