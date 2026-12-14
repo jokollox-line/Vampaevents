@@ -30,3 +30,6 @@ Development only. Do not merge to main or deploy production until all twelve pha
 - Toggle motion, reload, confirm preference; turn on system reduced motion; switch tabs.
 - Confirm original event links, Instagram, newsletter state and backstage still behave as before.
 - Check browser console, loading time and frame pacing. No browser QA has yet been performed.
+
+## Phase 3–4 implementation
+Native same-origin cross-document View Transitions on public home and four archive pages (unsupported browsers keep ordinary navigation). Paper wipe by default and CRT squeeze for Two Girls One Mom; honor reduced motion and saved motion preference. No interception of links or changes to backend scripts. Event-specific overlay effects keep original darkened backdrops: launch embers and heat, NETTTA rings, N00M1 red shadows, Two Girls One Mom scanlines. Event reading progress, pointer glow, restrained scroll parallax and motion switch. No strobing. Browser QA pending; original logo layering remains pending. Test back/forward, direct navigation, modifier clicks, mobile, modal galleries and reduced motion before release.

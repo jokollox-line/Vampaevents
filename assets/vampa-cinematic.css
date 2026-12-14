@@ -1,0 +1,42 @@
+/* Phase 03–04: native navigation and event-specific atmospheres. */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.75,.22,1)}
+::view-transition-old(root){animation:vx-paper-out .42s both;mix-blend-mode:normal}
+::view-transition-new(root){animation:vx-paper-in .42s both;mix-blend-mode:normal}
+html[data-vx-transition="crt"]::view-transition-old(root){animation:vx-crt-out .32s both}
+html[data-vx-transition="crt"]::view-transition-new(root){animation:vx-crt-in .42s both}
+@keyframes vx-paper-out{to{clip-path:polygon(0 0,0 0,0 24%,0 48%,0 75%,0 100%,0 100%);transform:translateX(-1%)}}
+@keyframes vx-paper-in{from{clip-path:polygon(100% 0,100% 0,100% 24%,100% 48%,100% 75%,100% 100%,100% 100%);transform:translateX(1%)}to{clip-path:polygon(0 0,100% 0,100% 24%,100% 48%,100% 75%,100% 100%,0 100%)}}
+@keyframes vx-crt-out{to{opacity:0;transform:scaleY(.04)}}
+@keyframes vx-crt-in{from{opacity:.15;transform:scaleY(.12)}to{opacity:1;transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+/* Static navigation is always retained: no link interception or artificial delays. */
+.vx-event{--vx-heat:#ff6330;--vx-px:65%;--vx-py:40%;--vx-scroll:0px}
+.vx-event .vx-atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;isolation:isolate}
+.vx-event .vx-atmosphere::before,.vx-event .vx-atmosphere::after{content:"";position:absolute;inset:0;pointer-events:none}
+.vx-event .vx-atmosphere::before{background:radial-gradient(ellipse at var(--vx-px) var(--vx-py),var(--vx-heat),transparent 65%);opacity:.09;animation:vxe-glow 10s ease-in-out infinite alternate}
+.vx-event .heroart{transform:translateY(var(--vx-scroll));transition:transform .35s ease-out}
+.vx-event .lineup li{transition:color .25s,background-color .25s,padding .25s}
+.vx-event .lineup li:hover{color:var(--accent);background:#10090d55;padding-inline:8px}
+.vx-event .vx-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;background:var(--accent);transform:scaleX(var(--vx-progress,0));transform-origin:left;z-index:8;pointer-events:none}
+.vx-event .vx-controls{padding:0 0 16px}
+.vx-event[data-vx-event="vampa-launch"] .vx-atmosphere::after{background:radial-gradient(ellipse at 75% 100%,#ff4a14 0%,transparent 55%);opacity:.12;animation:vxe-heat 7s ease-in-out infinite alternate}
+.vx-event[data-vx-event="vampa-launch"] .hero .fire{animation:vxe-fire 8s ease-in-out infinite alternate;transform-origin:70% 100%}
+.vx-ember{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#ff9860;box-shadow:0 0 8px #ff551d;opacity:0;animation:vxe-ember var(--d) linear infinite;animation-delay:var(--delay)}
+.vx-event[data-vx-event="nettta"]{--vx-heat:#fa6c3e}
+.vx-event[data-vx-event="nettta"] .vx-atmosphere::after{inset:-20%;background:repeating-radial-gradient(ellipse at 74% 40%,transparent 0 25px,#f85b3233 26px 27px,transparent 28px 50px);opacity:.13;animation:vxe-rings 20s linear infinite alternate}
+.vx-event[data-vx-event="n00m1"]{--vx-heat:#d5132e}
+.vx-event[data-vx-event="n00m1"] .vx-atmosphere::after{inset:-30%;background:linear-gradient(115deg,transparent 30%,#bb102c55 47%,#080407b0 52%,transparent 64%);opacity:.28;animation:vxe-sweep 16s ease-in-out infinite alternate}
+.vx-event[data-vx-event="two-girls-one-mom"]{--vx-heat:#ff398b}
+.vx-event[data-vx-event="two-girls-one-mom"] .vx-atmosphere::after{background:repeating-linear-gradient(0deg,#ff4c9c22 0 1px,transparent 1px 5px);opacity:.16;animation:vxe-crt 14s linear infinite}
+@keyframes vxe-glow{from{opacity:.055}to{opacity:.13}}
+@keyframes vxe-heat{from{opacity:.07;transform:scale(1)}to{opacity:.15;transform:scale(1.05)}}
+@keyframes vxe-fire{from{transform:scale(1)}to{transform:scale(1.045) translateY(-4px)}}
+@keyframes vxe-ember{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.55}80%{opacity:.28}100%{opacity:0;transform:translate3d(var(--drift),-70vh,0)}}
+@keyframes vxe-rings{to{transform:rotate(9deg) scale(1.08)}}
+@keyframes vxe-sweep{from{transform:translateX(-20%)}to{transform:translateX(20%)}}
+@keyframes vxe-crt{to{background-position:0 35px}}
+@media(max-width:700px),(pointer:coarse){.vx-event .heroart{transform:none}.vx-event .vx-atmosphere::after,.vx-event .vx-ember,.vx-event .hero .fire{animation:none}.vx-event .vx-ember{display:none}.vx-event .vx-atmosphere::before{opacity:.06;animation:none}}
+.vx-event:is(.vx-paused,.vx-hidden) .vx-atmosphere::before,.vx-event:is(.vx-paused,.vx-hidden) .vx-atmosphere::after,.vx-event:is(.vx-paused,.vx-hidden) .vx-ember,.vx-event:is(.vx-paused,.vx-hidden) .hero .fire{animation-play-state:paused!important}
+.vx-event.vx-paused .vx-atmosphere{display:none}.vx-event.vx-paused .heroart,.vx-event.vx-paused .hero .fire{transform:none;animation:none}.vx-event.vx-paused .lineup li{transition:none}
+@media(prefers-reduced-motion:reduce){.vx-event .vx-atmosphere{display:none}.vx-event .heroart,.vx-event .hero .fire{transform:none!important;animation:none!important}.vx-event .lineup li{transition:none}}
