@@ -7,7 +7,7 @@ api.request("/rest/v1/vampa_media?select=id,group_name,kind,path,alt,sort_order&
  const grouped=g=>rows.filter(r=>r.group_name===g);
  // Landing artwork follows each event's managed gallery, while preserving local originals as fallback.
  for(const card of document.querySelectorAll("[data-archive-cover]")){
-  const items=grouped(card.dataset.archiveCover),cover=items.find(r=>r.kind!=="background"&&/cover|poster|promotional/i.test(r.alt||""))||items.find(r=>r.kind!=="background")||items.find(r=>r.kind==="background");
+  const items=grouped(card.dataset.archiveCover),cover=items.find(r=>r.kind!=="background"&&/archive cover|event cover|teaser/i.test(r.alt||""))||items.find(r=>r.kind!=="background"&&/poster|artwork|promotional portrait/i.test(r.alt||""))||items.find(r=>r.kind!=="background"&&/promotional/i.test(r.alt||""))||items.find(r=>r.kind!=="background")||items.find(r=>r.kind==="background");
   const image=card.querySelector(".poster-photo img");if(cover&&image){image.hidden=false;image.src=api.mediaUrl(cover.path);card.classList.add("managed-cover");if(card.dataset.archiveCover==="launch")image.style.cssText="object-fit:cover;padding:0;object-position:center"}
  }
  const artistCover=document.querySelector("[data-artist-cover]");const portrait=grouped("launch").find(r=>r.kind!=="background"&&/frekwenza|artist portrait/i.test(r.alt||""));

@@ -47,3 +47,88 @@
 @media(max-width:760px){.zine .header{height:55px;padding:0 5vw}.zine .nav{gap:10px}.zine .nav .outline{padding:7px 8px}.zine .brand-line{display:none}.zine .nav a{font-size:9px}.zine main{padding:0 5vw}.zine .archive-masthead{min-height:110px;padding:12px 0 10px;grid-template-columns:1fr}.zine .archive-strip h1{font-size:clamp(37px,9vw,67px)}.mast-collage{inset:0 0 0 61%;opacity:.45}.mast-note,.mast-crown{display:none}.mast-word{font-size:100px;left:0;top:-20%}.zine .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zine .strip b{font-size:clamp(22px,5.5vw,36px)}.zine .strip .num{font-size:18px}.zine .strip .small{font-size:9px}.zine .community{grid-template-columns:1.15fr .85fr;gap:15px;padding:26px 0}.zine .community h2{font-size:clamp(39px,8.5vw,64px)}.zine .artist-index ul{grid-template-columns:1fr}.zine .artist-index strong{font-size:11px}.artist-collage{min-height:290px}.zine .signup{grid-column:1/-1;margin-top:9px}.zine .signup h2{font-size:clamp(42px,8vw,65px)}.zine .signup .formline button{font-size:13px}.zine .footer{padding:15px 5vw}.access-globe{top:28px}.zine-grain{opacity:.2}}
 @media(max-width:350px){.zine .nav a:first-child{display:none}.zine .community{grid-template-columns:1fr}.artist-collage{display:none}.zine .signup .formline{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.zine .poster-card,.zine .poster-photo img{transition:none}.zine .poster-card:hover,.poster-card:hover img{transform:none}}
+
+
+/* Editorial archive / client-approved ripped magazine layout, 14 December 2026.
+   Homepage only: shared event detail and backstage styles are deliberately untouched. */
+.zine{--ink:#120b0c;--paper:#f2dfc9;--pink:#ff286b;--orange:#ff5428;position:relative;background:radial-gradient(ellipse at 87% 5%,#32101480 0,transparent 34%),radial-gradient(ellipse at 0% 54%,#32121655 0,transparent 48%),#120b0c}
+.zine::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#f1d4b807 0 1px,transparent 1px 5px),radial-gradient(ellipse at 85% 85%,#51102044,transparent 43%)}
+.zine-grain{opacity:.42;mix-blend-mode:screen;position:absolute}
+.zine-edge{background-color:#d6b69b;opacity:.92}
+.zine-edge-top{left:18%;top:-19px;width:25%;height:44px;transform:rotate(-4deg)}
+.zine-edge-bottom{bottom:0;right:5%;height:34px;width:35%;transform:rotate(-2deg);z-index:0}
+.zine-margin-print{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(#e7c9a477 0 .65px,transparent 1.15px) left bottom/5px 5px no-repeat}
+.zine-margin-print::before,.zine-margin-print::after{content:"";position:absolute;background:radial-gradient(#16090d 0 1.15px,transparent 1.8px) 0 0/5px 5px,#e71a52 url('/assets/zine-grain.svg');clip-path:var(--tear);opacity:.64}
+.zine-margin-print::before{left:-36px;top:21%;height:43%;width:57px;transform:rotate(5deg)}
+.zine-margin-print::after{right:-24px;bottom:0;height:26%;width:70px;transform:rotate(-12deg);background-color:#e85b2a}
+.zine .header{height:45px;padding:0 4.2vw;border-bottom-color:#cfb49b55}
+.zine .header>a{display:flex;align-items:center;gap:14px}
+.zine .nav .outline{font:800 italic clamp(10px,.8vw,13px)/1 var(--mono);letter-spacing:.1em;box-shadow:none;padding:10px 15px}
+.zine main{max-width:1920px;padding:0 3.65vw}
+.zine .archive-masthead{min-height:clamp(112px,8.35vw,158px);padding:16px 10px 13px;margin:0 0 12px;border-bottom:3px solid var(--pink);overflow:visible}
+.zine .archive-strip h1,.zine .community h2{font-family:"Arial Black","Helvetica Neue",Arial,Impact,sans-serif;font-style:italic;font-weight:1000;font-stretch:expanded;letter-spacing:-.068em;text-shadow:1px 1px currentColor;filter:drop-shadow(2px 3px #090506)}
+.zine .archive-strip h1{font-size:clamp(48px,5.75vw,110px);line-height:.84;transform:skewX(-7deg);margin:7px 0 9px}
+.mast-collage{inset:-45px 0 0 45%;overflow:hidden;isolation:isolate}
+.mast-word{top:-31%;left:13%;font-size:clamp(110px,13vw,230px);color:#e31f58;opacity:.94;z-index:0;transform:rotate(-8deg) skew(-7deg)}
+.mast-eyes{position:absolute;left:34%;right:17%;bottom:0;height:55%;background:url('/assets/artist-promo-1.webp') 46% 20%/130% auto;filter:grayscale(1) sepia(.35) contrast(2.1);clip-path:polygon(0 13%,15% 2%,27% 11%,49% 0,68% 7%,87% 0,100% 11%,97% 95%,70% 100%,48% 89%,20% 97%,1% 88%);opacity:.78;transform:rotate(-4deg);overflow:hidden}
+.mast-eyes::after{content:"";position:absolute;inset:0;background:radial-gradient(#14090d 0 1px,transparent 1.5px) 0 0/4px 4px;mix-blend-mode:multiply}
+.mast-crown{left:1%;bottom:30%;width:15%;z-index:2}
+.mast-note{right:1%;bottom:1%;font-size:clamp(12px,1.3vw,23px);line-height:.94;z-index:3;box-shadow:4px 4px #130a0c}
+.zine .strip{gap:9px}
+.zine .strip .poster-card{aspect-ratio:1.70;min-height:0;background:#d9bea3;transition:transform .23s ease}
+.zine .strip .poster-card:before,.zine .strip .poster-card:after,.poster-photo{inset:3px}
+.zine .strip .poster-card:before{background:radial-gradient(ellipse at 74% 44%,color-mix(in srgb,var(--c),#17090d 20%),#14090d 73%)}
+.poster-photo{background:radial-gradient(ellipse at 82% 50%,color-mix(in srgb,var(--c),#14090d 45%),transparent 65%),repeating-linear-gradient(125deg,transparent 0 22px,#ffffff15 23px 24px,transparent 25px 53px)}
+.poster-photo img{filter:saturate(1.05) contrast(1.16);object-position:var(--crop);width:100%;height:100%}
+.poster-photo:after{background:linear-gradient(90deg,#14070be9 0%,#14070bc4 19%,#14070b60 43%,transparent 74%),linear-gradient(0deg,#0b060755,transparent 35%)}
+.poster-latest .poster-photo img{object-position:center 25%}
+.poster-n00m1 .poster-photo img,.poster-nettta .poster-photo img{object-position:70% 33%}
+.poster-launch .poster-photo{background:radial-gradient(ellipse at 87% 42%,#c3214a,#1a090d 72%),repeating-linear-gradient(30deg,#e7532929 0 1px,transparent 1px 19px)}
+.poster-launch .poster-photo img{object-fit:contain;object-position:95% center;padding-left:34%;filter:sepia(.22) contrast(1.18);transform:rotate(-7deg) scale(1.08)}
+.poster-content{left:5%;top:7%;gap:5px;max-width:91%}
+.zine .strip .num{font-size:clamp(17px,1.5vw,27px);line-height:1}
+.zine .strip b{font-family:"Arial Black","Helvetica Neue",Arial,Impact,sans-serif;font-weight:1000;font-style:italic;font-size:clamp(23px,2.7vw,48px);line-height:.86;letter-spacing:-.06em;text-shadow:1px 1px currentColor,2px 3px #11070b;transform:skewX(-7deg)}
+.zine .strip .small{margin-top:5px}
+.poster-mark{bottom:2%;right:2%;width:18%;height:8%;opacity:.74;transform:rotate(-4deg)}
+.poster-n00m1 .poster-mark,.poster-nettta .poster-mark{display:none}
+.poster-launch .poster-mark{background:none;width:24%;height:24%;bottom:5%;left:20%;transform:rotate(-25deg)}
+.poster-launch .poster-mark::before,.poster-launch .poster-mark::after{content:"";position:absolute;background:#ff642b;top:50%;left:15%;width:70%;height:3px;transform:rotate(23deg)}
+.poster-launch .poster-mark::after{transform:rotate(113deg)}
+.zine .strip .poster-card:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff}
+.zine .community{grid-template-columns:1.10fr .88fr 1.95fr;gap:clamp(18px,2vw,34px);align-items:start;padding:clamp(25px,2.35vw,42px) 7px 22px}
+.zine .artist-copy{padding-top:2px}
+.zine .community h2{font-size:clamp(45px,4.7vw,88px);line-height:.83;margin:12px 0 13px;transform:skewX(-5deg);transform-origin:left}
+.zine .artist-copy p{font-size:clamp(12px,.9vw,16px);line-height:1.35;max-width:100%}
+.zine .artist-index{padding-top:10px;margin:13px 0 14px}
+.zine .artist-index ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.zine .artist-index li{padding:5px 0;border-bottom-color:#ebd5c22e}
+.zine .artist-index strong{font-size:clamp(10px,.8vw,14px);white-space:normal}
+.zine .artist-index li a{font-size:clamp(8px,.63vw,11px);padding:0 1px}
+.zine .artist-copy .outline{font-size:clamp(10px,.8vw,13px);padding:10px 15px;letter-spacing:.12em}
+.artist-collage{height:100%;min-height:clamp(290px,25.9vw,485px);margin-top:-6px;transform:rotate(-3deg)}
+.artist-paper{inset:4% 0 5%;padding:5px}
+.artist-paper img{object-position:50% 50%;filter:contrast(1.3) saturate(.78)}
+.artist-paper:after{background:linear-gradient(140deg,#e3471e70,transparent 60%),radial-gradient(#16090b77 0 .75px,transparent 1.15px);background-size:auto,5px 5px;mix-blend-mode:hard-light}
+.artist-edition[hidden]{display:none}
+.artist-tape{top:0;left:-9%;width:43%;height:12%;transform:rotate(-17deg)}
+.artist-label{right:-2%;bottom:3%;padding:8px 10px;width:55%}
+.artist-crown{top:0;right:4%}
+.zine .signup{isolation:isolate;margin-top:8px;border-top-width:3px;border-bottom-width:2px;padding:15px 0 13px;align-self:start;overflow:visible}
+.zine .signup h2{font-size:clamp(42px,4.3vw,80px);margin:12px 0 13px;line-height:.86;position:relative;max-width:97%}
+.zine .signup p{font-size:clamp(13px,1.05vw,18px);max-width:67%;line-height:1.35}
+.access-globe{top:42px;width:15%;right:2%}
+.access-crowd{position:absolute;z-index:-1;right:-2.3vw;top:25%;width:40%;height:40%;clip-path:polygon(18% 11%,47% 3%,78% 12%,98% 0,100% 100%,0 100%,12% 66%);background:linear-gradient(130deg,#d31b50,#fd2a69),url('/assets/stage-promo.webp') 50% 70%/cover;background-blend-mode:screen;opacity:.53}
+.access-crowd::after{content:"";position:absolute;inset:0;background:radial-gradient(#14070d 0 1px,transparent 1.7px) 0 0/5px 5px;mix-blend-mode:multiply}
+.zine .signup .formline{gap:5px;margin:20px 0 0}
+.zine .signup .formline input{font-family:Arial,sans-serif;font-style:normal;font-weight:400;letter-spacing:0;border:0;border-radius:0;box-shadow:none;padding:18px 22px;min-height:55px}
+.zine .signup .formline button{border:0;border-radius:0;box-shadow:none;text-shadow:none;transform:none;min-width:0;font-weight:1000;padding:16px 20px;letter-spacing:-.035em;background:var(--pink);color:#10090d}
+.zine .signup .formline input:disabled,.zine .signup .formline button:disabled{opacity:.95}
+.zine .signup .consent,.zine .signup .status{font-size:clamp(11px,.83vw,14px);max-width:100%;line-height:1.4;margin-top:8px}
+.zine .signup .status a{color:inherit;text-underline-offset:3px}
+.zine .footer{background:transparent;padding:10px 4.2vw 15px;font-size:10px;border-top-color:#e5cab122}
+.zine a:focus-visible,.zine button:focus-visible,.zine input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:1200px){.zine .community{padding-bottom:20px}.zine .artist-index li{min-height:24px}}
+@media(min-width:761px) and (max-width:1100px){.zine .community{grid-template-columns:1.1fr .85fr 1.6fr;gap:18px}.zine .artist-index ul{grid-template-columns:1fr;gap:0}.zine .artist-collage{min-height:340px}.zine .signup h2{font-size:clamp(30px,4.05vw,52px)}.zine .signup .formline{flex-direction:column}.zine .signup .formline button{font-size:16px}.access-crowd{opacity:.28}.zine .signup p{max-width:85%}}
+@media(max-width:760px){.zine .header{height:56px;padding:0 4.5vw}.zine .header>a{gap:0}.zine .nav .outline{padding:8px 9px;font-size:9px}.zine main{padding:0 4vw}.zine .archive-masthead{min-height:105px;padding:15px 0 12px;margin-bottom:9px;overflow:hidden}.zine .archive-strip h1{font-size:clamp(35px,8.7vw,67px);margin-top:8px}.mast-collage{inset:0 0 0 50%;opacity:.4}.mast-word{font-size:112px;left:3%;top:-23%}.mast-eyes{left:45%;right:0;height:48%}.zine .strip{gap:7px}.zine .strip .poster-card{aspect-ratio:1.50}.zine .strip b{font-size:clamp(19px,5.5vw,37px)}.zine .strip .num{font-size:18px}.zine .community{grid-template-columns:1.25fr .75fr;gap:14px;padding:24px 0 24px}.zine .community h2{font-size:clamp(37px,8.3vw,62px)}.zine .artist-index ul{grid-template-columns:1fr}.artist-collage{min-height:310px;max-height:460px;margin-top:0}.artist-crown{font-size:50px}.artist-label{width:75%;font-size:7px}.zine .signup{grid-column:1/-1;margin-top:14px}.zine .signup h2{font-size:clamp(41px,8.5vw,67px);max-width:100%}.zine .signup p{max-width:82%}.zine .signup .formline input{padding:13px 15px;min-height:51px}.zine .signup .formline button{padding:12px 13px;font-size:13px}.access-globe{top:30px}.access-crowd{right:0;opacity:.34}.zine-grain{opacity:.28}.zine-edge-top{height:26px;top:-12px}.zine .footer{font-size:9px;gap:10px;flex-wrap:wrap}}
+@media(max-width:370px){.zine .nav{gap:6px}.zine .nav .outline{padding:7px;font-size:8px}.zine .brand-word{font-size:8px}.zine .strip b{font-size:19px}.zine .community{grid-template-columns:1fr}.artist-collage{display:none}.zine .signup .formline{flex-direction:column}.zine .signup .formline button{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.zine .strip .poster-card,.poster-photo img{transition:none!important}.zine .strip .poster-card:hover{transform:none}}
