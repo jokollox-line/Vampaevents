@@ -1,0 +1,1 @@
+Backstage HTML includes noindex. Do not link it from the public website. Authentication is mandatory for backend data.
