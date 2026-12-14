@@ -1,0 +1,32 @@
+# VAMPA 2.0 interactive experience
+
+Development only. Do not merge to main or deploy production until all twelve phases are complete, tested and approved by the owner.
+
+## Phase 1–2: initial implementation
+- Dependency-free motion controller and stylesheet, loaded only by the public landing page.
+- Existing poster images, dates, links, artist list, newsletter markup and backstage are unchanged.
+- Ambient cursor spotlight, event palette previews, gentle poster tilt, collage drift, scanline texture, globe rotation and portrait treatment.
+- Motion control respects OS reduced-motion preference, stores visitor choice locally and pauses animations in hidden tabs. No audio or external services added.
+- Original artwork is flattened; independent vinyl and flame animation needs separate transparent layers, not a rotation of the whole logo.
+
+## Release checklist
+1. Technical foundation / preview isolation
+2. Living landing page (initial implementation; visual QA and logo layers pending)
+3. Navigation and transitions
+4. Event pages
+5. Artist directory
+6. FM (licensed/approved audio)
+7. TV (approved video)
+8. Poster wall
+9. After Dark
+10. Community and Easter eggs
+11. Backstage controls and event modes
+12. QA, owner approval, release
+
+## Manual QA before approval
+- Serve repository root with a local static HTTP server. Compare landing page to main.
+- Desktop pointer: poster movement, color preview, leave reset; keyboard tab: visible focus and functioning event links.
+- Mobile portrait/landscape: no horizontal overflow, no hover dependency, normal tap and scroll.
+- Toggle motion, reload, confirm preference; turn on system reduced motion; switch tabs.
+- Confirm original event links, Instagram, newsletter state and backstage still behave as before.
+- Check browser console, loading time and frame pacing. No browser QA has yet been performed.
