@@ -5,6 +5,14 @@ const mediaGroups=["main-logo","main-background","latest","n00m1","nettta","laun
 const cssUrl=u=>'url("'+u.replace(/["\\\n\r]/g,"")+'")';
 api.request("/rest/v1/vampa_media?select=id,group_name,kind,path,alt,sort_order&order=sort_order.asc,created_at.desc").then(rows=>{
  const grouped=g=>rows.filter(r=>r.group_name===g);
+ // Landing artwork follows each event's managed gallery, while preserving local originals as fallback.
+ for(const card of document.querySelectorAll("[data-archive-cover]")){
+  const items=grouped(card.dataset.archiveCover),cover=items.find(r=>r.kind!=="background"&&/cover|poster|promotional/i.test(r.alt||""))||items.find(r=>r.kind!=="background")||items.find(r=>r.kind==="background");
+  const image=card.querySelector(".poster-photo img");if(cover&&image){image.hidden=false;image.src=api.mediaUrl(cover.path);card.classList.add("managed-cover");if(card.dataset.archiveCover==="launch")image.style.cssText="object-fit:cover;padding:0;object-position:center"}
+ }
+ const artistCover=document.querySelector("[data-artist-cover]");const portrait=grouped("launch").find(r=>r.kind!=="background"&&/frekwenza|artist portrait/i.test(r.alt||""));
+ if(artistCover&&portrait){artistCover.src=api.mediaUrl(portrait.path);artistCover.alt=portrait.alt||"VAMPA artist portrait";document.querySelector(".artist-edition")?.setAttribute("hidden","")}
+
  const logo=grouped("main-logo")[0],bg=grouped("main-background")[0];
  const emblem=document.querySelector(".hero-emblem");if(logo&&emblem)emblem.src=api.mediaUrl(logo.path);
  const heroBg=document.querySelector(".hero-bg");if(bg&&heroBg)heroBg.style.backgroundImage="linear-gradient(90deg,#09070c99,transparent 35%,transparent 65%,#09070caa),"+cssUrl(api.mediaUrl(bg.path));

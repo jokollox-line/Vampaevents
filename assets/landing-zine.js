@@ -1,0 +1,1 @@
+(()=>{for(const image of document.querySelectorAll(".poster-photo img")){image.addEventListener("error",()=>{image.hidden=true});image.addEventListener("load",()=>{image.hidden=false});if(image.complete&&!image.naturalWidth)image.hidden=true}})();
