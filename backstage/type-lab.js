@@ -5,7 +5,7 @@ if(!canvas)return;
 let face=null,loaded=false,started=false,raf=0,rendered=false,loadGeneration=0;
 const family="VampaLabFont", presets={gold:["#a82704","#ffda61","#5a1605","#ff5514"],pink:["#830b58","#ffb5eb","#41072d","#ff267e"],blue:["#13237b","#b1eeff","#080d35","#398aff"],silver:["#38414f","#f4f8ff","#20232e","#a3b8ff"],red:["#640009","#ffb066","#24060a","#ff2c24"]};
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-const number=(id,lo,hi)=>clamp(Number($(id).value)||lo,lo,hi);
+const number=(id,lo,hi)=>{const v=Number($(id).value);return clamp(Number.isFinite(v)?v:lo,lo,hi)};
 function db(){return new Promise((ok,fail)=>{const req=indexedDB.open("vampa-type-lab",1);req.onupgradeneeded=()=>req.result.createObjectStore("fonts");req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error)})}
 async function stored(mode,value){const d=await db();return new Promise((ok,fail)=>{const tx=d.transaction("fonts",mode==="get"?"readonly":"readwrite");const s=tx.objectStore("fonts");const req=mode==="get"?s.get("inferno"):mode==="put"?s.put(value,"inferno"):s.delete("inferno");tx.oncomplete=()=>{d.close();ok(req.result)};tx.onerror=()=>{d.close();fail(tx.error)};tx.onabort=()=>{d.close();fail(tx.error)}})}
 function enable(v){rendered=v;$("labExport").disabled=!v;$("labCopy").disabled=!v}
