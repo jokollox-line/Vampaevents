@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id), key='vampa.backstage.draft.v1', previewKey='vampa.backstage.preview.v1';
- const acts=['billy-hills','dicentra','frekwenza','guy-j','mari-mars','morris','n00m1','naomi-baldacchino','nettta','thibo','two-girls-one-mom','velveteen'];
+ const acts=['billy-hills','dicentra','frekwenza','guy-j','mari-mars','morris','n00m1','naomi-baldacchino','nettta','thibo','two-girls-one-mom','velveteen','jayofjay'];
  const events=['vampa-launch','nettta','n00m1','two-girls-one-mom'];
  const names=['VAMPA Launch','NETTTA','N00M1','Two Girls One Mom'];
  const defaults=()=>({version:1,mode:'archive',announcement:'',features:{fm:true},artists:{},events:{},fm:{title:'',url:''}});
