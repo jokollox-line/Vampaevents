@@ -12,7 +12,7 @@
  try{const saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved?.track===track&&['yes','no'].includes(saved.choice))state={...state,...saved}}catch{}
  function persist(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
  function cue(){let pool=cues.filter(x=>x!==state.cue);return pool[Math.floor(Math.random()*pool.length)]}
- const css=document.createElement('style');css.textContent=`
+ const css=document.createElement('style');css.dataset.vampaPersistent='true';css.textContent=`
  #vampa-music-dialog{width:min(92vw,450px);max-width:92vw;box-sizing:border-box;padding:28px;border:1px solid #fa2962;background:#10090d;color:#f9ddc8;font:15px/1.5 Arial,sans-serif;box-shadow:0 20px 70px #000b;z-index:10001}
  #vampa-music-dialog::backdrop{background:#080508bd;backdrop-filter:blur(4px)}
  #vampa-music-dialog h2{color:#fa2962;font:italic 900 clamp(32px,8vw,52px)/.95 Montserrat,Impact,Arial,sans-serif;letter-spacing:-.05em;margin:12px 0}
@@ -76,7 +76,7 @@
  control.onclick=()=>{if(state.choice==='yes')showPanel(panel.hidden);else if(!dialog.open)dialog.showModal()};
  close.onclick=()=>showPanel(false);off.onclick=decline;
  play.onclick=()=>{if(!widget||!ready)return;if(playing)widget.pause();else{state.paused=false;persist();widget.play()}};
- document.querySelectorAll('[data-vampa-music]').forEach(x=>x.addEventListener('click',()=>{if(state.choice==='yes')showPanel(true);else if(!dialog.open)dialog.showModal()}));
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-vampa-music]'))return;if(state.choice==='yes')showPanel(true);else if(!dialog.open)dialog.showModal()});
  window.addEventListener('pagehide',persist);
  if(state.choice==='yes')start();else if(state.choice===null&&typeof dialog.showModal==='function')dialog.showModal();
  sync();
