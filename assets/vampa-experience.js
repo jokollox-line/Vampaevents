@@ -3,10 +3,11 @@
   'use strict';
   const root=document.documentElement, body=document.body, main=document.querySelector('main.zine');
   if(!main || body.classList.contains('vx-ready')) return;
+  const scope=new AbortController();(window.VampaPageCleanup ||= []).push(()=>scope.abort());
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
   const storageKey='vampa.motion.paused';
-  let preference=false, frame=0, pointer=null;
+  let preference=false, frame=0, pointer=null;(window.VampaPageCleanup ||= []).push(()=>{if(frame)cancelAnimationFrame(frame)});
   try { preference=localStorage.getItem(storageKey)==='true'; } catch {}
   const active=()=>!preference&&!reduced.matches&&!document.hidden;
   const palettes={'two-girls-one-mom':'#f82d83','n00m1':'#d72536','nettta':'#f65a31','vampa-launch':'#ff652d'};
@@ -31,11 +32,11 @@
     if(!active()){if(frame) cancelAnimationFrame(frame);frame=0;pointer=null;reset();}
   }
   toggle.addEventListener('click',()=>{preference=!preference;try{localStorage.setItem(storageKey,String(preference));}catch{}sync();});
-  const listen=(query,handler)=>query.addEventListener?query.addEventListener('change',handler):query.addListener(handler);
-  listen(reduced,sync);listen(fine,reset);document.addEventListener('visibilitychange',sync);
+  const listen=(query,handler)=>{if(query.addEventListener)query.addEventListener('change',handler,{signal:scope.signal});else {query.addListener(handler);(window.VampaPageCleanup ||= []).push(()=>query.removeListener(handler))}};
+  listen(reduced,sync);listen(fine,reset);document.addEventListener('visibilitychange',sync,{signal:scope.signal});
   body.classList.add('vx-ready');sync();
   function paint(){
-    frame=0;if(!active()||!fine.matches||!pointer)return;
+    frame=0;if(scope.signal.aborted||!active()||!fine.matches||!pointer)return;
     const {x,y,card}=pointer;
     root.style.setProperty('--vx-x',Math.round(x/Math.max(1,innerWidth)*100)+'%');
     root.style.setProperty('--vx-y',Math.round(y/Math.max(1,innerHeight)*100)+'%');
@@ -55,7 +56,7 @@
     root.style.setProperty('--vx-intensity','.23');
   }
   function clear(card){
-    if(pointer?.card===card)pointer={...pointer,card:null};
+    if(scope.signal.aborted)return;if(pointer?.card===card)pointer={...pointer,card:null};
     resetCard(card);
     if(!card.matches(':hover,:focus-within')){root.style.removeProperty('--vx-accent');root.style.removeProperty('--vx-intensity');}
   }
