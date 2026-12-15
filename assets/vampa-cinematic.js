@@ -81,3 +81,33 @@
  const nav=document.querySelector('header nav');
  for(const [path,label,full] of links){if(discovery&&!discovery.querySelector('a[href="'+path+'"]'))discovery.append(make(path,full));if(nav&&!nav.querySelector('a[href="'+path+'"]'))nav.append(make(path,label))}
 })();
+
+/* Phase 09–10: optional local-only night mode and signal discoveries. */
+(() => {
+ 'use strict';
+ const root=document.documentElement,body=document.body,modeKey='vampa.afterdark',signalKey='vampa.signals.v1';
+ const path=location.pathname.replace(/\/+$/,'')||'/';
+ const isPublic=path==='/'||/^\/(events\/[^/]+|artists|fm|tv|posters|after-dark|signal)$/.test(path);
+ if(!isPublic)return;
+ const ids=['eye','sound','screen','print'];
+ const readMode=()=>{try{return localStorage.getItem(modeKey)==='true'}catch{return false}};
+ const readSignals=()=>{try{const a=JSON.parse(localStorage.getItem(signalKey)||'[]');return Array.isArray(a)?ids.filter(id=>a.includes(id)):[]}catch{return []}};
+ const css=document.createElement('style');css.textContent='.vampa-night-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:12px 0;border-top:1px solid #fa296266;position:relative;z-index:2}.vampa-night-tools a,.vampa-night-tools button{display:inline-flex;align-items:center;min-height:44px;background:#10090d;color:#f9ddc8;padding:8px 12px;border:1px solid #96717c;font:700 11px/1.3 monospace;text-decoration:none;cursor:pointer}.vampa-night-tools :is(a,button):hover,.vampa-night-tools :is(a,button):focus-visible{color:#10090d;background:#fa2962;border-color:#fa2962}.vampa-night-tools button:disabled{opacity:.7;cursor:default}.vampa-night-tools .signal-mark{letter-spacing:.13em;border-style:dashed}.vampa-night-tools .signal-status{font:12px/1.4 monospace;color:#f9ddc8;flex-basis:100%}html.vampa-afterdark body{background-color:#0b060d;background-blend-mode:multiply}html.vampa-afterdark .vampa-night-tools{border-color:#fa2962}html.vampa-afterdark .vampa-night-tools [aria-pressed=true]{background:#fa2962;color:#10090d}html.vampa-afterdark body.vx-ready{--vx-accent:#a91c4c;--vx-intensity:.18}';document.head.append(css);
+ const tools=document.createElement('div');tools.className='vampa-night-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','After Dark and discoveries');
+ const a=(href,text)=>{const x=document.createElement('a');x.href=href;x.textContent=text;return x};
+ const b=text=>{const x=document.createElement('button');x.type='button';x.textContent=text;return x};
+ const mode=b('AFTER DARK');const log=a('/signal/','SIGNALS');
+ if(path!=='/after-dark')tools.append(a('/after-dark/','AFTER DARK ↗'),mode);
+ if(path!=='/signal')tools.append(log);
+ const signalByPath={'/':'eye','/fm':'sound','/tv':'screen','/posters':'print'};
+ const signal=signalByPath[path];let marker=null;
+ const status=document.createElement('span');status.className='signal-status';status.setAttribute('role','status');status.hidden=true;
+ if(signal){marker=b('◉ / SIGNAL');marker.className='signal-mark';marker.setAttribute('aria-label','Collect hidden '+signal+' signal');tools.append(marker,status)}
+ const mount=document.querySelector('footer')||document.querySelector('main');if(mount)mount.append(tools);
+ function syncMode(enabled=readMode()){root.classList.toggle('vampa-afterdark',enabled);mode.textContent=enabled?'NIGHT MODE ON':'NIGHT MODE OFF';mode.setAttribute('aria-pressed',String(enabled))}
+ function syncSignals(){const found=readSignals();log.textContent='SIGNALS '+found.length+'/4 ↗';if(marker){marker.disabled=found.includes(signal);marker.textContent=marker.disabled?'✓ / SIGNAL FOUND':'◉ / SIGNAL';marker.setAttribute('aria-label',marker.disabled?signal+' signal collected':'Collect hidden '+signal+' signal')}}
+ mode.onclick=()=>{const next=!root.classList.contains('vampa-afterdark');try{localStorage.setItem(modeKey,String(next))}catch{}syncMode(next)};
+ if(marker)marker.onclick=()=>{const found=readSignals();if(found.includes(signal))return;try{localStorage.setItem(signalKey,JSON.stringify([...found,signal]));status.textContent='Signal collected. Open the signal log to see your progress.';syncSignals()}catch{status.textContent='This browser is not allowing local progress storage.'}status.hidden=false};
+ window.addEventListener('pageshow',()=>{syncMode();syncSignals()});window.addEventListener('storage',e=>{if(e.key===modeKey||e.key===null)syncMode();if(e.key===signalKey||e.key===null)syncSignals()});
+ syncMode();syncSignals();
+})();
