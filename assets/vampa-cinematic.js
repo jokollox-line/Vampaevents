@@ -72,3 +72,12 @@
  else {const lineup=main.querySelector('.lineup');if(lineup){lineup.after(discover);lineup.querySelectorAll('li').forEach(li=>{const parts=li.textContent.split(/(\s+×\s+)/);li.replaceChildren(...parts.map(p=>{const a=artistLink(p);if(a.nodeType===1)a.className='vx-artist-link';return a}))})}else main.append(discover)}
  const nav=document.querySelector('header nav');if(nav&&!nav.querySelector('a[href="/fm/"]')){const a=link('/fm/','FM');nav.append(a)}
 })();
+
+/* Phase 07–08: connect the broadcast and print archive to the public site. */
+(() => {
+ const links=[['/tv/','TV','VAMPA TV ↗'],['/posters/','POSTERS','POSTER ARCHIVE ↗']];
+ const make=(path,label)=>{const a=document.createElement('a');a.href=path;a.textContent=label;return a};
+ const discovery=document.querySelector('.vx-discovery');
+ const nav=document.querySelector('header nav');
+ for(const [path,label,full] of links){if(discovery&&!discovery.querySelector('a[href="'+path+'"]'))discovery.append(make(path,full));if(nav&&!nav.querySelector('a[href="'+path+'"]'))nav.append(make(path,label))}
+})();
