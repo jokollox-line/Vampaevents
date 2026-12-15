@@ -13,6 +13,13 @@
   ['polygon(0 0,20% 0,41% 0,63% 0,82% 0,100% 0,100% 100%,0 100%)','polygon(0 94%,20% 99%,41% 92%,63% 98%,82% 93%,100% 100%,100% 100%,0 100%)','translateY(105%) rotate(-2deg)'],
   ['polygon(0 0,100% 0,100% 25%,100% 50%,100% 75%,100% 100%,0 100%,0 70%,0 40%)','polygon(0 0,5% 0,15% 25%,45% 50%,64% 75%,100% 100%,92% 100%,59% 70%,23% 40%)','translate(110%, -110%) rotate(9deg)']
  ];
+ /* A sheet travels through the viewport rather than retreating to its entry edge.
+    The diagonal uses a half-turn of the original tear, including its clip path. */
+ function exitMask(mask){
+  const i=masks.indexOf(mask);
+  if(i>=0&&i<4)return masks[i^1];
+  return ['polygon(100% 100%,0 100%,0 75%,0 50%,0 25%,0 0,100% 0,100% 30%,100% 60%)','polygon(100% 100%,95% 100%,85% 75%,55% 50%,36% 25%,0 0,8% 0,41% 30%,77% 60%)','translate(-110%, 110%) rotate(-9deg)'];
+ }
  let last=-1,active=null,busy=false,current=new URL(location.href),scrollPositions=new Map();
  function variant(){const list=[0,1,2,3,4].filter(i=>i!==last);last=list[Math.floor(Math.random()*list.length)];return masks[last]}
  const css=document.createElement('style');css.dataset.vampaPersistent='true';css.textContent=`
@@ -32,7 +39,7 @@
  function animate(el,frames,options){if(!el.animate)return Promise.resolve();const a=el.animate(frames,options);return a.finished.catch(()=>{}).finally(()=>a.cancel())}
  function artwork(link){const i=link?.querySelector('img')||document.querySelector('.heroart,.event img,.portrait .person');return i?.currentSrc||i?.src||''}
  async function cover(link,mask){if(!motion())return;const src=artwork(link);art.style.backgroundImage=src?'url('+JSON.stringify(src)+')':'none';overlay.hidden=false;overlay.style.background='transparent';await animate(sheet,[{clipPath:mask[1],transform:mask[2]},{clipPath:mask[0],transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});overlay.style.background='#10090d'}
- async function reveal(mask){if(overlay.hidden)return;if(!motion()){overlay.hidden=true;art.style.backgroundImage='none';return}overlay.style.background='transparent';await animate(sheet,[{clipPath:mask[0],transform:'none'},{clipPath:mask[1],transform:mask[2]}],{duration:430,easing:'cubic-bezier(.3,.05,.6,1)',fill:'both'});overlay.hidden=true;art.style.backgroundImage='none'}
+ async function reveal(mask){if(overlay.hidden)return;if(!motion()){overlay.hidden=true;art.style.backgroundImage='none';return}overlay.style.background='transparent';const out=exitMask(mask);await animate(sheet,[{clipPath:out[0],transform:'none'},{clipPath:out[1],transform:out[2]}],{duration:430,easing:'cubic-bezier(.3,.05,.6,1)',fill:'both'});overlay.hidden=true;art.style.backgroundImage='none'}
  function remember(){scrollPositions.set(current.href,scrollY)}
  function goScroll(url,back){const hash=url.hash;let target=null;if(hash){try{target=document.getElementById(decodeURIComponent(hash.slice(1)))}catch{}}if(target){target.scrollIntoView({behavior:'instant'});return}window.scrollTo({top:back?(scrollPositions.get(url.href)||0):0,behavior:'instant'})}
  function cleanup(){for(const f of window.VampaPageCleanup||[]){try{f()}catch{}}window.VampaPageCleanup=[];for(const key of ['--vx-x','--vx-y','--vx-accent','--vx-intensity','--vx-progress'])document.documentElement.style.removeProperty(key)}
