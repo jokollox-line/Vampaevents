@@ -56,3 +56,19 @@
  hero.addEventListener('pointerleave',()=>{point=null;body.style.removeProperty('--vx-px');body.style.removeProperty('--vx-py')});
  sync();
 })();
+
+/* Phase 05–06: connect public archive pages to artist files and FM. */
+(() => {
+ 'use strict';
+ const artistSlugs={'billy hills':'billy-hills','dicentra':'dicentra','frekwenza':'frekwenza','guy j':'guy-j','mari mars':'mari-mars','morris':'morris','n00m1':'n00m1','naomi baldacchino':'naomi-baldacchino','nettta':'nettta','thibo':'thibo','two girls one mom':'two-girls-one-mom','velveteen':'velveteen'};
+ const main=document.querySelector('main.zine,article[data-event-group]');
+ if(!main)return;
+ const link=(href,label)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
+ const artistLink=name=>{const slug=artistSlugs[name.trim().toLowerCase()];return slug?link('/artists/?artist='+slug,name):document.createTextNode(name)};
+ const styles=document.createElement('style');styles.textContent='.vx-discovery{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.vx-discovery a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #fa2962;font:700 11px/1.3 monospace;color:#f9ddc8;background:#10090d;text-decoration:none}.vx-discovery a:hover,.vx-discovery a:focus-visible{background:#fa2962;color:#10090d}.vx-artist-link{text-decoration:underline;text-underline-offset:3px}.vx-artist-link:hover,.vx-artist-link:focus-visible{color:#ff829d}.vx-event .lineup a{color:inherit}.vx-event .lineup a:focus-visible{outline:2px solid #fa2962;outline-offset:3px}';document.head.append(styles);
+ const discover=document.createElement('nav');discover.className='vx-discovery';discover.setAttribute('aria-label','Explore VAMPA culture');discover.append(link('/artists/','EXPLORE ARTISTS ↗'),link('/fm/','VAMPA FM ↗'));
+ const home=main.querySelector('.artisttext');
+ if(home){home.append(discover);main.querySelectorAll('.artistrow b').forEach(b=>{const a=artistLink(b.textContent);if(a.nodeType===1){a.className='vx-artist-link';b.replaceChildren(a)}})}
+ else {const lineup=main.querySelector('.lineup');if(lineup){lineup.after(discover);lineup.querySelectorAll('li').forEach(li=>{const parts=li.textContent.split(/(\s+×\s+)/);li.replaceChildren(...parts.map(p=>{const a=artistLink(p);if(a.nodeType===1)a.className='vx-artist-link';return a}))})}else main.append(discover)}
+ const nav=document.querySelector('header nav');if(nav&&!nav.querySelector('a[href="/fm/"]')){const a=link('/fm/','FM');nav.append(a)}
+})();
