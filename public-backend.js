@@ -1,9 +1,11 @@
 (()=>{
 const api=window.VampaAPI;if(!api?.ready)return;
+const scope=new AbortController();(window.VampaPageCleanup ||= []).push(()=>scope.abort());
 const sections=["home","latest","n00m1","nettta","launch","archive","artists"];
 const mediaGroups=["main-logo","main-background","latest","n00m1","nettta","launch"];
 const cssUrl=u=>'url("'+u.replace(/["\\\n\r]/g,"")+'")';
 api.request("/rest/v1/vampa_media?select=id,group_name,kind,path,alt,sort_order&order=sort_order.asc,created_at.desc").then(rows=>{
+ if(scope.signal.aborted||!Array.isArray(rows))return;
  const grouped=g=>rows.filter(r=>r.group_name===g);
  // Landing artwork follows each event's managed gallery, while preserving local originals as fallback.
  for(const card of document.querySelectorAll("[data-archive-cover]")){
@@ -44,6 +46,7 @@ function start(){if(active)return;active=true;identify();section=null;tick();tim
 function stop(){active=false;clearInterval(timer);started=0;section=null;session=null;dayId=null;day=null;try{localStorage.removeItem(idKey)}catch{}}
 function setChoice(value){choice=value;try{localStorage.setItem(choiceKey,value)}catch{}panel.hidden=true;value==="yes"?start():stop()}
 accept.onclick=()=>setChoice("yes");reject.onclick=()=>setChoice("no");if(choice==="yes")start();
-document.addEventListener("visibilitychange",()=>{if(document.hidden){flush();started=0}else tick()});
-window.addEventListener("pagehide",()=>{flush();started=0});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){flush();started=0}else tick()},{signal:scope.signal});
+window.addEventListener("pagehide",()=>{flush();started=0},{signal:scope.signal});
+(window.VampaPageCleanup ||= []).push(()=>{flush();active=false;clearInterval(timer);started=0});
 })();
