@@ -1,0 +1,36 @@
+/* VAMPA 2.0 — progressive enhancement. Existing artwork stays untouched. */
+:root{--vx-accent:#fa2962;--vx-x:50%;--vx-y:30%;--vx-intensity:.13}
+body.vx-ready{isolation:isolate}
+body.vx-ready::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at var(--vx-x) var(--vx-y),var(--vx-accent),transparent 62%);opacity:var(--vx-intensity);transition:opacity .6s ease;animation:vx-breathe 12s ease-in-out infinite alternate}
+.vx-ready .zine{z-index:0}
+.vx-ready .collage .wordart{animation:vx-drift 9s ease-in-out infinite alternate}
+.vx-ready .collage .eyes{animation:vx-eyes 7s ease-in-out infinite alternate}
+.vx-ready .collage .crown{animation:vx-drift 11s ease-in-out infinite alternate-reverse}
+.vx-ready .mast::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,230,225,.09) 4px 5px);opacity:.11;mask-image:linear-gradient(90deg,transparent 40%,black);animation:vx-scan 12s linear infinite}
+.vx-ready .event{--vx-rx:0deg;--vx-ry:0deg;--vx-card-x:50%;--vx-card-y:50%;transform:perspective(900px) rotateX(var(--vx-rx)) rotateY(var(--vx-ry));transition:transform .28s ease,filter .3s ease}
+.vx-ready .event::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--vx-card-x) var(--vx-card-y),rgba(255,225,222,.18),transparent 60%);transition:opacity .25s ease}
+.vx-ready .event:is(:hover,:focus-visible){transform:perspective(900px) translateY(-3px) rotateX(var(--vx-rx)) rotateY(var(--vx-ry));filter:brightness(1.09);z-index:3}
+.vx-ready .event:is(:hover,:focus-visible)::after{opacity:1}
+.vx-ready .portrait .person{transition:filter .45s ease;filter:grayscale(.4)}
+.vx-ready .artists:is(:hover,:focus-within) .person{filter:grayscale(1) sepia(1) saturate(4) hue-rotate(302deg)}
+.vx-ready .artistrow{transition:color .22s ease,background-color .22s ease}
+.vx-ready .artistrow:is(:hover,:focus-within){color:#ff647f;background-color:rgba(250,41,98,.08)}
+.vx-ready .access .globe{animation:vx-orbit 22s linear infinite}
+.vx-ready .access .crowd{animation:vx-drift 10s ease-in-out infinite alternate}
+.vx-controls{display:flex;justify-content:flex-end;align-items:center;margin-top:1.2rem}
+.vx-motion-toggle{font:700 10px/1.3 'Fira Code',monospace;letter-spacing:.08em;background:#10090d;color:#f9ddc8;border:1px solid #a47778;padding:9px 12px;min-height:44px;cursor:pointer}
+.vx-motion-toggle:hover{border-color:#fa2962;color:#ff7798}
+.vx-motion-toggle:focus-visible{outline:2px solid #fa2962;outline-offset:3px}
+@keyframes vx-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2px,-5px,0)}}
+@keyframes vx-eyes{from{transform:translate3d(0,0,0)}to{transform:translate3d(-3px,4px,0)}}
+@keyframes vx-breathe{from{opacity:calc(var(--vx-intensity)*.55)}to{opacity:var(--vx-intensity)}}
+@keyframes vx-scan{from{background-position:0 0}to{background-position:0 20px}}
+@keyframes vx-orbit{to{transform:rotate(360deg)}}
+@media (max-width:700px),(pointer:coarse){body.vx-ready::before{animation:none;opacity:.055}.vx-ready .mast::after{animation:none}.vx-ready .access .globe,.vx-ready .access .crowd{animation:none}.vx-ready .event:is(:hover,:focus-visible){transform:none}.vx-ready .portrait .person{filter:none}}
+.vx-paused::before,.vx-paused .mast::after,.vx-paused .collage img,.vx-paused .access img,.vx-hidden::before,.vx-hidden .mast::after,.vx-hidden .collage img,.vx-hidden .access img{animation-play-state:paused!important}
+body.vx-paused::before,.vx-paused .mast::after{opacity:0!important}
+.vx-paused .event,.vx-paused .event:is(:hover,:focus-visible){transform:none;transition:none;filter:none}
+.vx-paused .event::after{opacity:0!important}
+.vx-paused .portrait .person,.vx-paused .artists:is(:hover,:focus-within) .person{filter:none;transition:none}
+.vx-paused .artistrow{transition:none}
+@media(prefers-reduced-motion:reduce){body.vx-ready::before,.vx-ready .mast::after{display:none}.vx-ready .collage img,.vx-ready .access img{animation:none!important}.vx-ready .event,.vx-ready .event:is(:hover,:focus-visible){transform:none!important;transition:none!important}.vx-ready .event::after{display:none}}
