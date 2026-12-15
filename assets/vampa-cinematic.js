@@ -64,7 +64,8 @@
  const main=document.querySelector('main.zine,article[data-event-group]');
  if(!main)return;
  const link=(href,label)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
- const artistLink=name=>{const slug=artistSlugs[name.trim().toLowerCase()];return slug?link('/artists/?artist='+slug,name):document.createTextNode(name)};
+ const artistInstagram={"n00m1":"n00m1.music","mari-mars":"mari_mars_dj","nettta":"nettta.wav","naomi-baldacchino":"naomibaldacchino","two-girls-one-mom":"twogirls.onemom"};
+ const artistLink=name=>{const slug=artistSlugs[name.trim().toLowerCase()];if(!slug)return document.createTextNode(name);const handle=artistInstagram[slug],a=link(handle?'https://www.instagram.com/'+handle+'/':'/artists/?artist='+slug,name);if(handle){a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name+' on Instagram (new tab)')}return a};
  const styles=document.createElement('style');styles.textContent='.vx-discovery{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.vx-discovery a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #fa2962;font:700 11px/1.3 monospace;color:#f9ddc8;background:#10090d;text-decoration:none}.vx-discovery a:hover,.vx-discovery a:focus-visible{background:#fa2962;color:#10090d}.vx-artist-link{text-decoration:underline;text-underline-offset:3px}.vx-artist-link:hover,.vx-artist-link:focus-visible{color:#ff829d}.vx-event .lineup a{color:inherit}.vx-event .lineup a:focus-visible{outline:2px solid #fa2962;outline-offset:3px}';document.head.append(styles);
  const discover=document.createElement('nav');discover.className='vx-discovery';discover.setAttribute('aria-label','Explore VAMPA culture');discover.append(link('/artists/','EXPLORE ARTISTS ↗'));
  const home=main.querySelector('.artisttext');
@@ -88,7 +89,7 @@
  const addLink=(mount,label,url)=>{const u=https(url);if(!u||!mount)return;const a=document.createElement('a');a.textContent=label;a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;margin:8px 0;padding:10px;border:1px solid #fa2962;color:inherit';mount.append(a)};
  if(path==='/artists'){
   const slug=new URLSearchParams(location.search).get('artist');const profile=cfg.artists?.[slug];if(profile){const desc=document.querySelector('#profile-description');if(desc&&profile.bio)desc.textContent=str(profile.bio,1500);const mount=document.querySelector('#profile');addLink(mount,'ARTIST SOCIAL ↗',profile.social)}
-  for(const a of document.querySelectorAll('.portrait-art')){const slug=new URL(a.href).searchParams.get('artist'),src=https(cfg.artists?.[slug]?.portrait);if(src){const img=document.createElement('img');img.src=src;img.alt='Artist portrait — draft';img.loading='lazy';img.referrerPolicy='no-referrer';a.append(img)}}
+  for(const a of document.querySelectorAll('.portrait-art')){const slug=a.dataset.artistSlug||new URL(a.href).searchParams.get('artist'),src=https(cfg.artists?.[slug]?.portrait);if(src){const img=document.createElement('img');img.src=src;img.alt='Artist portrait — draft';img.loading='lazy';img.referrerPolicy='no-referrer';a.append(img)}}
  }
  const slug=path.match(/^\/events\/([^/]+)$/)?.[1];const event=cfg.events?.[slug];if(event){const article=document.querySelector('article[data-event-group]');if(event.caption&&article){const p=document.createElement('p');p.textContent=str(event.caption,500);article.prepend(p)}const img=article?.querySelector('[data-poster] img'),src=https(event.artwork);if(img&&src){img.src=src;img.alt='Draft event artwork';img.referrerPolicy='no-referrer'}addLink(article,'APPROVED VIDEO ↗',event.video)}
 })();
