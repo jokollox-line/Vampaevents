@@ -66,18 +66,17 @@
  const link=(href,label)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
  const artistLink=name=>{const slug=artistSlugs[name.trim().toLowerCase()];return slug?link('/artists/?artist='+slug,name):document.createTextNode(name)};
  const styles=document.createElement('style');styles.textContent='.vx-discovery{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.vx-discovery a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #fa2962;font:700 11px/1.3 monospace;color:#f9ddc8;background:#10090d;text-decoration:none}.vx-discovery a:hover,.vx-discovery a:focus-visible{background:#fa2962;color:#10090d}.vx-artist-link{text-decoration:underline;text-underline-offset:3px}.vx-artist-link:hover,.vx-artist-link:focus-visible{color:#ff829d}.vx-event .lineup a{color:inherit}.vx-event .lineup a:focus-visible{outline:2px solid #fa2962;outline-offset:3px}';document.head.append(styles);
- const discover=document.createElement('nav');discover.className='vx-discovery';discover.setAttribute('aria-label','Explore VAMPA culture');discover.append(link('/artists/','EXPLORE ARTISTS ↗'),link('/fm/','VAMPA FM ↗'));
+ const discover=document.createElement('nav');discover.className='vx-discovery';discover.setAttribute('aria-label','Explore VAMPA culture');discover.append(link('/artists/','EXPLORE ARTISTS ↗'));
  const home=main.querySelector('.artisttext');
  if(home){home.append(discover);main.querySelectorAll('.artistrow b').forEach(b=>{const a=artistLink(b.textContent);if(a.nodeType===1){a.className='vx-artist-link';b.replaceChildren(a)}})}
  else {const lineup=main.querySelector('.lineup');if(lineup){lineup.after(discover);lineup.querySelectorAll('li').forEach(li=>{const parts=li.textContent.split(/(\s+×\s+)/);li.replaceChildren(...parts.map(p=>{const a=artistLink(p);if(a.nodeType===1)a.className='vx-artist-link';return a}))})}else main.append(discover)}
- const nav=document.querySelector('header nav');if(nav&&!nav.querySelector('a[href="/fm/"]')){const a=link('/fm/','FM');nav.append(a)}
 })();
 
 /* Phase 11: explicit local preview; never fetch or publish draft settings. */
 (() => {
  'use strict';
  const path=location.pathname.replace(/\/+$/,'')||'/';
- if(!/^\/(?:events\/[^/]+|artists|fm)?$/.test(path))return;
+ if(!/^\/(?:events\/[^/]+|artists)?$/.test(path))return;
  let cfg;try{if(localStorage.getItem('vampa.backstage.preview.v1')!=='true')return;cfg=JSON.parse(localStorage.getItem('vampa.backstage.draft.v1')||'null')}catch{return}
  if(cfg?.version!==1)return;
  const https=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
@@ -86,13 +85,13 @@
  const banner=document.createElement('aside');banner.style.cssText='position:relative;z-index:4;padding:12px 14px;border:1px solid #fa2962;background:#10090d;color:#f9ddc8;font:700 12px/1.5 monospace;margin:14px 0;overflow-wrap:anywhere';
  const label=document.createElement('span');const mode=['archive','upcoming','event-night','post-event'].includes(cfg.mode)?cfg.mode:'archive';label.textContent='LOCAL BACKSTAGE PREVIEW / '+mode.toUpperCase()+(cfg.announcement?' — '+str(cfg.announcement,240):'');
  const stop=document.createElement('button');stop.type='button';stop.textContent='STOP PREVIEW';stop.style.cssText='margin-left:12px;min-height:44px;background:#fa2962;color:#10090d;border:0;padding:8px;cursor:pointer';stop.onclick=()=>{try{localStorage.removeItem('vampa.backstage.preview.v1')}catch{}location.reload()};banner.append(label,stop);main.prepend(banner);
- const links={'fm':'/fm/'};
- for(const [k,p] of Object.entries(links)){if(cfg.features?.[k]===false)for(const a of document.querySelectorAll('a[href]')){try{if(new URL(a.href).origin===location.origin&&new URL(a.href).pathname===p)a.hidden=true}catch{}}}
  const addLink=(mount,label,url)=>{const u=https(url);if(!u||!mount)return;const a=document.createElement('a');a.textContent=label;a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;margin:8px 0;padding:10px;border:1px solid #fa2962;color:inherit';mount.append(a)};
  if(path==='/artists'){
   const slug=new URLSearchParams(location.search).get('artist');const profile=cfg.artists?.[slug];if(profile){const desc=document.querySelector('#profile-description');if(desc&&profile.bio)desc.textContent=str(profile.bio,1500);const mount=document.querySelector('#profile');addLink(mount,'ARTIST SOCIAL ↗',profile.social)}
   for(const a of document.querySelectorAll('.portrait-art')){const slug=new URL(a.href).searchParams.get('artist'),src=https(cfg.artists?.[slug]?.portrait);if(src){const img=document.createElement('img');img.src=src;img.alt='Artist portrait — draft';img.loading='lazy';img.referrerPolicy='no-referrer';a.append(img)}}
  }
- if(path==='/fm'&&cfg.fm?.title){const p=document.createElement('p');p.textContent='FEATURED MIX / '+str(cfg.fm.title,180);main.append(p);addLink(main,'LISTEN TO FEATURED MIX ↗',cfg.fm.url)}
  const slug=path.match(/^\/events\/([^/]+)$/)?.[1];const event=cfg.events?.[slug];if(event){const article=document.querySelector('article[data-event-group]');if(event.caption&&article){const p=document.createElement('p');p.textContent=str(event.caption,500);article.prepend(p)}const img=article?.querySelector('[data-poster] img'),src=https(event.artwork);if(img&&src){img.src=src;img.alt='Draft event artwork';img.referrerPolicy='no-referrer'}addLink(article,'APPROVED VIDEO ↗',event.video)}
 })();
+
+/* Load first-party music controls on public pages only. */
+(() => {const p=location.pathname.replace(/\/+$/,'')||'/';if(!/^\/(?:events\/[^/]+|artists)?$/.test(p))return;const s=document.createElement('script');s.src='/assets/vampa-music.js';document.head.append(s)})();
